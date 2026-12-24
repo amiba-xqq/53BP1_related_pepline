@@ -1,0 +1,104 @@
+[bigwig]
+file = /mnt/NC/CYL/Rloop_CUTTag_202611/bw/DSB.merged.bw
+title = siNC_Rloop
+color = #D96002
+min_value = 0
+max_value = 2
+height = 1.5
+file_type = bigwig
+
+[spacer]
+
+[bigwig]
+file = /mnt/NC/CYL/Rloop_CUTTag_202611/bw/DSB_siDDX42.merged.bw
+title = siDDX42_Rloop
+color = #D96002
+min_value = 0
+max_value = 2
+height = 1.5
+file_type = bigwig
+
+[spacer]
+
+[bigwig]
+file = /mnt/NC/CYL/Rloop_CUTTag_202611/bw/DSB_siDDX42_RNaseH.merged.bw
+title = siDDX42_RNaseH_Rloop
+color = #D96002
+min_value = 0
+max_value = 2
+height = 1.5
+file_type = bigwig
+
+[spacer]
+
+[bigwig]
+file = /mnt/NC/CYL/RIPseq_53BP1_smallRNA_202610/bw_NR811/siNC_DSB.merged.bw
+title = siNC_RIPseq_IP
+color = #00B9E3
+min_value = 0
+max_value = 0.35
+height = 1.5
+file_type = bigwig
+
+[spacer]
+
+[bigwig]
+file = /mnt/NC/CYL/RIPseq_53BP1_smallRNA_202610/bw_NR811/siDDX42_DSB.merged.bw
+title = siDDX42_RIPseq_IP
+color = #00B9E3
+min_value = 0
+max_value = 0.35
+height = 1.5
+file_type = bigwig
+
+[spacer]
+
+[bigwig]
+file = /mnt/NC/CYL/RIPseq_53BP1_smallRNA_202610/bw_NR811/siNC_DSB_input.bw
+title = siNC_RIPseq_input
+color = #00B9E3
+min_value = 0
+max_value = 0.35
+height = 1.5
+file_type = bigwig
+
+[spacer]
+
+[bigwig]
+file = /mnt/NC/CYL/RIPseq_53BP1_smallRNA_202610/bw_NR811/siDDX42_DSB_input.bw
+title = siDDX42_RIPseq_input
+color = #00B9E3
+min_value = 0
+max_value = 0.35
+height = 1.5
+file_type = bigwig
+
+[spacer]
+
+[simple bed]
+file = /mnt/NC/CYL/Rloop_CUTTag_202611/DSB_DIvA_pOHT_hg38.bed
+title = DSB
+color = orange
+border_color = orange
+line_width = 0.5
+file_type = bed
+labels = off
+
+[spacer]
+
+[genes]
+file = /home/DDR/GTF/Homo_sapiens.GRCh38.112.gtf
+title = genes
+color = darkblue
+border_color = darkblue
+labels = on
+type = genes
+file_type = gtf
+fontsize = 7
+gene_rows = 1
+height = 0.5
+
+[x-axis]
+#top or bottom
+fontsize = 7
+where = bottom
