@@ -4,7 +4,7 @@ SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)" || exit
 cd -- "$SCRIPT_DIR/bw_NR811" || exit 1
 mkdir -p ../deeptools || exit 1
 
-# Center each 10 kb window on a DSB and cluster the three pooled IP tracks.
+# Center each 10 kb window on a DSB and cluster sites by pooled IP signal.
 # Use separate filenames for IP clustering and the subsequent input/IP comparison.
 computeMatrix reference-point -S siNC_noDSB.merged.bw siNC_DSB.merged.bw siDDX42_DSB.merged.bw \
 -R "../../CUT&Tag/Rloop_enriched.DSB.bed" \
@@ -41,7 +41,7 @@ plotHeatmap -m ../deeptools/merged_RIPseq_in_Rloop_enriched_DSB.input_vs_ip.gz  
 --heatmapHeight 15 --heatmapWidth 4 --refPointLabel DSB --yMin 0 --yMax 0.06 --zMax 0.06
 
 
-# Cluster the other DSBs into two groups using the same three IP tracks.
+# Cluster the other DSBs into two groups using the same IP tracks.
 computeMatrix reference-point -S siNC_noDSB.merged.bw siNC_DSB.merged.bw siDDX42_DSB.merged.bw \
 -R "../../CUT&Tag/Other.DSB.bed" \
 -p 16 -a 5000 -b 5000 --referencePoint center --skipZeros --missingDataAsZero --averageTypeBins mean \

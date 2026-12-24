@@ -34,7 +34,6 @@ do
 done
 
 # Pool the two IP replicates for each DSB condition using all.sorted.bam.
-# The no-DSB pool used by deeptools.sh is a separate input.
 samtools merge -o siDDX42_DSB.merged.bam siDDX42_DSB_rep1.all.sorted.bam siDDX42_DSB_rep2.all.sorted.bam
 samtools merge -o siNC_DSB.merged.bam siNC_DSB_rep1.all.sorted.bam siNC_DSB_rep2.all.sorted.bam
 # Use the same .merged.bw suffix as both plotting workflows.

@@ -21,12 +21,12 @@ ADAPTER_MODE="${ADAPTER_MODE:-explicit}"
 R1_SUFFIX="${R1_SUFFIX:-_1.fq.gz}"
 R2_SUFFIX="${R2_SUFFIX:-_2.fq.gz}"
 
-# NR811 V24.1, FAQ, printed p14; confirmed by all 10 supplied fastp JSONs.
+# Adapter sequences follow the NR811 V24.1 FAQ (printed page 14).
 # R1 stops BEFORE the sample index. R2 is reverse complement of left flank.
 ADAPTER_R1='AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC'
 ADAPTER_R2='GATCGTCGGACTGTAGAACTCTGAACGTGTAGATCTCGGTGGTCGCCGTATCATT'
 
-# Pass sample stems as positional arguments to process a subset of the ten libraries.
+# Pass sample stems as positional arguments to process a subset of the libraries.
 default_samples=(
   IgG siDDX42_DSB_input siDDX42_DSB_rep1 siDDX42_DSB_rep2
   siNC_DSB_input siNC_DSB_rep1 siNC_DSB_rep2
