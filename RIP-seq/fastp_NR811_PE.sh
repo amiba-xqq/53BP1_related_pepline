@@ -4,9 +4,10 @@
 set -euo pipefail
 trap 'printf "ERROR: line %s, sample %s\n" "$LINENO" "${sample:-preflight}" >&2' ERR
 
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-RAW_DIR="${RAW_DIR:-/mnt/NC/CYL/RIPseq_53BP1_smallRNA_202610/raw}"
-OUT_DIR="${OUT_DIR:-/mnt/NC/CYL/RIPseq_53BP1_smallRNA_202610/cleandata_fastp_NR811}"
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)" || exit 1
+PROJECT="${PROJECT:-$SCRIPT_DIR}"
+RAW_DIR="${RAW_DIR:-$PROJECT/raw}"
+OUT_DIR="${OUT_DIR:-$PROJECT/cleandata_fastp_NR811}"
 FASTP="${FASTP:-fastp}"
 PYTHON="${PYTHON:-python3}"
 THREADS="${THREADS:-8}"

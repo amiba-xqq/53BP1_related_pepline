@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # Use Bash 4.4+ on Linux. Place alignment_qc_NR811.py beside this script.
-# Set FASTP_SUMMARY to the fastp_summary.tsv produced by fastp_NR811_PE.sh.
+# FASTP_SUMMARY defaults to the table produced by fastp_NR811_PE.sh.
 set -euo pipefail
 trap 'printf "ERROR at line %s, sample=%s; see logs. Partial outputs are kept.\n" "$LINENO" "${sample:-setup}" >&2' ERR
 
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT="${PROJECT:-/mnt/NC/CYL/RIPseq_53BP1_smallRNA_202610}"
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)" || exit 1
+PROJECT="${PROJECT:-$SCRIPT_DIR}"
 CLEAN_DIR="${CLEAN_DIR:-$PROJECT/cleandata_fastp_NR811/paired}"
 OUT_DIR="${OUT_DIR:-$PROJECT/bam_bowtie2_NR811}"
-FASTP_SUMMARY="${FASTP_SUMMARY:-$SCRIPT_DIR/cleandata_fastp_NR811/fastp_summary.tsv}"
+FASTP_SUMMARY="${FASTP_SUMMARY:-$PROJECT/cleandata_fastp_NR811/fastp_summary.tsv}"
 # Existing index: hg38.fa.1.bt2 ... hg38.fa.rev.2.bt2.
 # Bowtie2 needs the shared prefix, including '.fa', not just the directory.
-BT2_INDEX="${BT2_INDEX:-/home/DDR/genome/bowtie2_hg38/hg38.fa}"
+BT2_INDEX="${BT2_INDEX:-$SCRIPT_DIR/../reference/bowtie2_hg38/hg38.fa}"
 # Required only if a complete Bowtie2 index does not exist. Use an uncompressed genomic FASTA.
 HG38_FASTA="${HG38_FASTA:-}"
 BOWTIE2="${BOWTIE2:-bowtie2}"
